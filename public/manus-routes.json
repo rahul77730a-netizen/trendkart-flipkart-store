@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"TrendKart Flipkart Deals"},{"path":"/deals","title":"Top Flipkart Deals | TrendKart"},{"path":"/categories","title":"Fashion Categories | TrendKart"},{"path":"/search","title":"Search Flipkart Products | TrendKart"},{"path":"/product/:id","title":"Flipkart Product Details | TrendKart"},{"path":"/404","title":"Page not found | TrendKart"}]}
