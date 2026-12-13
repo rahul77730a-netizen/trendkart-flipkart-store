@@ -1,18 +1,16 @@
 import { useMemo, useState } from "react";
 import { Link, useLocation } from "wouter";
-import { ArrowRight, Bell, ChevronRight, Flame, Grid2X2, Heart, Home as HomeIcon, Menu, Search, ShoppingBag, Sparkles, Star, Tag, X } from "lucide-react";
+import { ArrowRight, Bell, ChevronRight, Flame, Home as HomeIcon, Menu, Search, ShoppingBag, Sparkles, Star, Tag, X } from "lucide-react";
 import { categories, formatPrice, formatReviews, products, type Product } from "@/data/products";
 
 const heroImage = "/manus-storage/public/async-images/25rGxFBPj4dnxUMShxHmj7/image-1.webp";
 const categoryImages: Record<string, string> = {
-  Women: "https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=400&q=80",
-  Men: "https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=400&q=80",
-  Kids: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=400&q=80",
+  All: "https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=400&q=80",
   Dresses: products[0].image,
   Tops: products[1].image,
   Jeans: products[7].image,
   Hoodies: products[6].image,
-  Sneakers: products[2].image,
+  Footwear: products[2].image,
   Accessories: products[3].image,
   Beauty: products[5].image,
 };
@@ -25,20 +23,18 @@ function setMeta(title: string, description: string) {
 
 function ProductCard({ product }: { product: Product }) {
   return (
-    <Link href={`/product/${product.id}`} className="product-card group">
+    <article className="product-card group">
       <div className="product-image-wrap">
         <img src={product.image} alt={product.name} loading="lazy" />
         <span className="discount-pill">-{product.discount}%</span>
-        <button type="button" className="heart-button" aria-label={`Save ${product.name}`} onClick={(event) => event.preventDefault()}>
-          <Heart size={17} />
-        </button>
       </div>
       <div className="product-copy">
         <div className="product-rating"><Star size={13} fill="currentColor" /> {product.rating} <span>({formatReviews(product.reviewCount)})</span></div>
         <h3>{product.name}</h3>
         <div className="price-row"><strong>{formatPrice(product.price)}</strong><del>{formatPrice(product.originalPrice)}</del></div>
+        <div className="card-actions"><Link href={`/product/${product.id}`} className="card-details">Details</Link><a className="card-buy" href={product.flipkartUrl} target="_blank" rel="noopener noreferrer">Buy now <ArrowRight size={13} /></a></div>
       </div>
-    </Link>
+    </article>
   );
 }
 
@@ -80,7 +76,7 @@ export default function Home() {
           <section className="hero container">
             <img src={heroImage} alt="Editorial fashion look" />
             <div className="hero-overlay" />
-            <div className="hero-copy"><p className="eyebrow"><Sparkles size={14} /> TRENDING NOW</p><h1>Trending fashion<br /><span>up to 70% off</span></h1><p>Handpicked styles, clean links, easy shopping.</p><Link href="/deals" className="primary-button">Explore now <ArrowRight size={17} /></Link></div>
+            <div className="hero-copy"><p className="eyebrow"><Sparkles size={14} /> WOMEN’S EDIT</p><h1>Trending fashion<br /><span>up to 70% off</span></h1><p>Handpicked women’s styles, clean links, easy shopping.</p><Link href="/deals" className="primary-button">Explore now <ArrowRight size={17} /></Link></div>
           </section>
         )}
 
@@ -89,7 +85,7 @@ export default function Home() {
           <div className="category-rail">
             {(showCategories ? categories.slice(1) : categories.slice(0, 9)).map((category) => (
               <button type="button" key={category} className={`category-chip ${activeCategory === category ? "active" : ""}`} onClick={() => { setActiveCategory(category); setDealOnly(false); }}>
-                <span className="category-icon"><img src={categoryImages[category] || categoryImages.Women} alt="" /></span><span>{category}</span>
+                <span className="category-icon"><img src={categoryImages[category] || categoryImages.All} alt="" /></span><span>{category}</span>
               </button>
             ))}
           </div>
@@ -107,7 +103,7 @@ export default function Home() {
         <section className="container disclosure-card" id="affiliate-note"><div className="disclosure-icon"><ShoppingBag size={19} /></div><div><strong>Shopping on Flipkart</strong><p>TrendKart ke Buy Now links Flipkart par le jaate hain. Is link se purchase karne par hume commission mil sakta hai.</p></div></section>
       </main>
 
-      <nav className="bottom-nav"><Link href="/" className={location === "/" ? "active" : ""}><HomeIcon size={20} /><span>Home</span></Link><Link href="/search" className={location === "/search" ? "active" : ""}><Search size={20} /><span>Search</span></Link><Link href="/deals" className={dealOnly ? "active" : ""}><Flame size={20} /><span>Deals</span></Link><Link href="/categories" className={showCategories ? "active" : ""}><Grid2X2 size={20} /><span>Categories</span></Link></nav>
+      <nav className="bottom-nav"><Link href="/" className={location === "/" ? "active" : ""}><HomeIcon size={20} /><span>Home</span></Link><Link href="/search" className={location === "/search" ? "active" : ""}><Search size={20} /><span>Search</span></Link><Link href="/deals" className={dealOnly ? "active" : ""}><Flame size={20} /><span>Deals</span></Link></nav>
 
       <footer className="site-footer container"><p><span className="sparkle">✦</span> TrendKart</p><small>Affiliate disclosure: Is link se purchase karne par hume commission mil sakta hai. Prices and availability Flipkart par change ho sakte hain.</small><small>© 2026 TrendKart. Product checkout Flipkart par hota hai.</small></footer>
     </div>

@@ -1,9 +1,9 @@
 # TrendKart requirements
 
-- The store promotes Flipkart products only.
+- The store promotes women’s fashion and beauty Flipkart products only.
 - The visual direction follows the user-supplied dark fashion marketplace UI reference.
 - The experience is mobile-first and includes Home, Categories, Deals, Search, product cards, and product detail pages.
-- Categories cover women, men, kids, dresses, tops, jeans, footwear, accessories, beauty, and more.
+- Categories cover dresses, tops, jeans, hoodies, co-ords, footwear, accessories, bags, sunglasses, watches, cosmetics, skincare, hair care, fragrances, and beauty.
 - Product cards show image, title, price, original price, discount, rating, review count, and category.
 - Product detail pages contain meaningful public content and route-specific metadata.
 - Every product has a Flipkart affiliate Buy Now action. EarnKaro-generated links will replace the demo links before publishing.

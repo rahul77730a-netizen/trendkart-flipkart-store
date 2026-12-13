@@ -11,7 +11,7 @@ Every item must have:
 - `id`: lowercase stable slug such as `women-printed-rayon-kurti-001`.
 - `name`: clear product name without fake claims or keyword stuffing.
 - `category`: one approved category from the list below.
-- `audience`: `women`, `men`, `kids`, or `unisex`.
+- `audience`: always `women`. Men, kids, and unisex products must be rejected.
 - `price`: current displayed price as a number in INR.
 - `originalPrice`: optional higher reference price only when the Flipkart page supports it.
 - `discount`: calculated percentage, not copied blindly from an untrusted source.
@@ -28,7 +28,7 @@ Every item must have:
 
 Use one primary category per product:
 
-`Women`, `Men`, `Kids`, `Dresses`, `Tops`, `Jeans`, `Hoodies`, `Co-ords`, `Winter Wear`, `Footwear`, `Sneakers`, `Accessories`, `Bags`, `Sunglasses`, `Watches`, `Beauty`, `Makeup`, `Skincare`, `Hair Care`, `Other`.
+`Dresses`, `Tops`, `Jeans`, `Hoodies`, `Sweatshirts`, `Co-ords`, `Footwear`, `Accessories`, `Bags`, `Sunglasses`, `Watches`, `Beauty`, `Makeup`, `Skincare`, `Hair Care`, `Cosmetics`, `Fragrances`, `Other`.
 
 Use `searchTags` for additional terms such as `kurti`, `cotton`, `party wear`, or `running shoes`. Do not create near-duplicate category names such as `ladies fashion`, `women clothing`, and `womenswear`.
 

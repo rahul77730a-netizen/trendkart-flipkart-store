@@ -46,7 +46,7 @@ export const products: Product[] = [
     discount: 70,
     rating: 4.4,
     reviewCount: 8000,
-    image: "https://images.unsplash.com/photo-1564257577054-3d0f8d6d7c6b?auto=format&fit=crop&w=900&q=85",
+    image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85",
     flipkartUrl: flipkartDemo,
     shortDescription: "A clean cream knit top that works with denim, trousers, and layered looks.",
     highlights: ["Soft knit texture", "Easy neutral shade", "Day-to-night styling"],
@@ -54,10 +54,10 @@ export const products: Product[] = [
     published: true,
   },
   {
-    id: "unisex-retro-sneakers-003",
-    name: "Retro Street Sneakers",
-    category: "Sneakers",
-    audience: "Unisex",
+    id: "women-retro-sneakers-003",
+    name: "Women’s Retro Street Sneakers",
+    category: "Footwear",
+    audience: "Women",
     price: 899,
     originalPrice: 2499,
     discount: 64,
@@ -65,7 +65,7 @@ export const products: Product[] = [
     reviewCount: 6400,
     image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85",
     flipkartUrl: flipkartDemo,
-    shortDescription: "Everyday sneakers with a low-profile shape for casual streetwear outfits.",
+    shortDescription: "Everyday women’s sneakers with a low-profile shape for casual streetwear outfits.",
     highlights: ["Cushioned footbed", "Low-profile design", "Casual everyday wear"],
     isDeal: true,
     published: true,
@@ -122,10 +122,10 @@ export const products: Product[] = [
     published: true,
   },
   {
-    id: "men-relaxed-hoodie-007",
-    name: "Relaxed Everyday Hoodie",
+    id: "women-relaxed-hoodie-007",
+    name: "Women’s Relaxed Hoodie",
     category: "Hoodies",
-    audience: "Men",
+    audience: "Women",
     price: 699,
     originalPrice: 1899,
     discount: 63,
@@ -158,7 +158,7 @@ export const products: Product[] = [
 ];
 
 export const categories = [
-  "All", "Women", "Men", "Kids", "Dresses", "Tops", "Jeans", "Hoodies", "Co-ords", "Footwear", "Sneakers", "Accessories", "Bags", "Sunglasses", "Beauty", "Makeup", "Skincare"
+  "All", "Dresses", "Tops", "Jeans", "Hoodies", "Sweatshirts", "Co-ords", "Sunglasses", "Watches", "Hair Care", "Cosmetics", "Beauty", "Footwear", "Bags", "Accessories", "Skincare", "Fragrances", "Makeup"
 ];
 
 export const formatPrice = (value: number) => `₹${value.toLocaleString("en-IN")}`;
