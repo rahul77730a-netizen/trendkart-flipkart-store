@@ -172,6 +172,9 @@ const plugins = [vitePluginPublicPlatformConfig(), react(), tailwindcss(), jsxLo
 
 export default defineConfig({
   plugins,
+  // GitHub Pages serves project sites below /<repository-name>/ while the
+  // Manus preview and custom domains serve from /.
+  base: process.env.GITHUB_PAGES === "true" ? "/trendkart-flipkart-store/" : "/",
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "client", "src"),
